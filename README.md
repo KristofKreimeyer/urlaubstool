@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Urlaubstool
 
-## Getting Started
+Internes Tool zur Buchung und Verwaltung des Urlaubs aller Mitarbeiter.
 
-First, run the development server:
+Stack: [Next.js](https://nextjs.org) (App Router) mit TypeScript und Tailwind CSS.
+Geplant sind Login über Microsoft 365 (Entra ID), PostgreSQL mit Prisma und
+Hosting bei Mittwald.
+
+## Voraussetzungen
+
+- Node.js 22 oder neuer (siehe `.nvmrc`; mit nvm: `nvm use`)
+- npm (kommt mit Node.js)
+
+## Lokales Setup
 
 ```bash
+git clone https://github.com/KristofKreimeyer/urlaubstool.git
+cd urlaubstool
+npm ci
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Die App läuft dann unter [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Befehle
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Befehl                 | Zweck                               |
+| ---------------------- | ----------------------------------- |
+| `npm run dev`          | Entwicklungsserver starten          |
+| `npm run build`        | Produktions-Build erstellen         |
+| `npm start`            | Produktions-Build starten           |
+| `npm run lint`         | ESLint ausführen                    |
+| `npm run typecheck`    | TypeScript prüfen                   |
+| `npm run format`       | Code mit Prettier formatieren       |
+| `npm run format:check` | Formatierung prüfen, ohne zu ändern |
+| `npm test`             | Tests einmal ausführen (Vitest)     |
+| `npm run test:watch`   | Tests im Watch-Modus                |
 
-## Learn More
+## Tests
 
-To learn more about Next.js, take a look at the following resources:
+Tests liegen neben dem Code als `*.test.ts` bzw. `*.test.tsx` und laufen mit
+[Vitest](https://vitest.dev) und der React Testing Library in jsdom.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Umgebungsvariablen
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Vorlage ist `.env.example`. Lokale Werte gehören in `.env.local`, die nicht
+eingecheckt wird.
 
-## Deploy on Vercel
+## Arbeitsweise
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `main` ist geschützt. Änderungen laufen über Pull Requests.
+- Branchname oder PR-Titel enthält den Jira-Schlüssel, z. B.
+  `feature/DEV-143/entra-login`. Dann aktualisiert Jira den Ticketstatus
+  automatisch.
